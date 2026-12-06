@@ -21,7 +21,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
-import { GEMS, ORDER_STEPS, type Gem } from "@/lib/gemstore";
+import { GEMS, ORDER_STEPS, SUBSTITUTES, inr, type Gem } from "@/lib/gemstore";
 import { buildWhatsAppLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -75,7 +75,13 @@ type Facet = { points: string; light: number; seed: number };
 /** Perceived brightness of a colour, used to stop pale stones looking grey. */
 const luminance = (hex: string) => {
   const h = hex.replace("#", "");
-  const full = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const full =
+    h.length === 3
+      ? h
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : h;
   const n = parseInt(full, 16);
   const r = (n >> 16) & 255;
   const g = (n >> 8) & 255;
@@ -147,7 +153,9 @@ function FacetPoly({ facet, dim = 1 }: { facet: Facet; dim?: number }) {
     <polygon
       points={facet.points}
       fill={fill}
-      stroke={light > 0.68 ? "rgba(255,255,255,0.26)" : "rgba(255,255,255,0.08)"}
+      stroke={
+        light > 0.68 ? "rgba(255,255,255,0.26)" : "rgba(255,255,255,0.08)"
+      }
       strokeWidth="0.45"
     />
   );
@@ -219,7 +227,13 @@ function Stone({
             <stop offset="56%" stopColor="#ffffff" stopOpacity="0.95" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
           </linearGradient>
-          <filter id={`${uid}-soft`} x="-50%" y="-50%" width="200%" height="200%">
+          <filter
+            id={`${uid}-soft`}
+            x="-50%"
+            y="-50%"
+            width="200%"
+            height="200%"
+          >
             <feGaussianBlur stdDeviation="3" />
           </filter>
           <clipPath id={`${uid}-clip`}>{outline}</clipPath>
@@ -427,7 +441,7 @@ export default function Gemstore() {
 
   const enquiryLink = (gem: Gem) =>
     buildWhatsAppLink(
-      `Namaste Sutapa ji, I would like to ask about the ${gem.name} (${gem.sanskrit}) from the Cosmic House gemstore — ${gem.carat}. My birth details are: date ___, time ___, place ___.`,
+      `Namaste Sutapa ji, I would like to ask about the ${gem.name} (${gem.sanskrit}) from the Cosmic House gemstore — ${inr(gem.price)} for ${gem.carat}. My birth details are: date ___, time ___, place ___.`,
     );
 
   const adviceLink = buildWhatsAppLink(
@@ -451,7 +465,7 @@ export default function Gemstore() {
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-astrology-gold/30 bg-astrology-gold/10 px-4 py-1.5 text-xs tracking-[0.2em] text-astrology-gold uppercase">
-              <GemIcon className="size-3.5" /> The gemstore · Coming soon
+              <GemIcon className="size-3.5" /> The gemstore · Navaratna
             </span>
 
             <h1 className="mt-6 font-serif text-4xl leading-tight text-astrology-cream sm:text-5xl lg:text-[3.3rem]">
@@ -464,8 +478,8 @@ export default function Gemstore() {
             <p className="mt-6 max-w-xl text-base leading-relaxed text-astrology-cream/70">
               Certified, untreated navaratna stones kept at Cosmic House — ruby
               for the Sun, pearl for the Moon, blue sapphire for Saturn, and the
-              rest. The collection is still being finalised: the nine below are
-              here so you know what is kept, and which graha each one serves.
+              rest. Every stone below is priced, set in the metal your chart
+              asks for, energised on its own day and sent insured across India.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -509,7 +523,10 @@ export default function Gemstore() {
             transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
             className="relative mx-auto hidden w-full max-w-sm lg:block"
           >
-            <div className="planetary-halo absolute -inset-6 rounded-full" aria-hidden />
+            <div
+              className="planetary-halo absolute -inset-6 rounded-full"
+              aria-hidden
+            />
             <div className="relative grid grid-cols-3 place-items-center gap-5 rounded-[2rem] border border-astrology-gold/20 bg-gradient-to-b from-[#1d1440] to-[#160e33] p-8">
               {GEMS.slice(0, 9).map((gem) => (
                 <div key={gem.id} className="relative">
@@ -530,7 +547,10 @@ export default function Gemstore() {
         className="relative scroll-mt-20 border-t border-astrology-gold/10 py-16 sm:py-20"
       >
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-          <motion.div {...fadeUp} className="flex flex-wrap items-end justify-between gap-6">
+          <motion.div
+            {...fadeUp}
+            className="flex flex-wrap items-end justify-between gap-6"
+          >
             <div>
               <p className="text-xs font-semibold tracking-[0.3em] text-astrology-gold/80 uppercase">
                 Navaratna
@@ -539,9 +559,9 @@ export default function Gemstore() {
                 The nine planetary stones
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-astrology-cream/60">
-                Tap a stone to see who it is worn for, which finger and day, and
-                its mantra. The gemstore opens shortly — these nine are shown so
-                you know what is kept at Cosmic House, not sold from a catalogue.
+                Tap a stone to see who it is worn for, which finger and day, its
+                mantra and its price. Each stone is set and energised before it
+                leaves Cosmic House — never sold loose from a catalogue.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -583,7 +603,11 @@ export default function Gemstore() {
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.45, delay: i * 0.04, ease: "easeOut" }}
+                transition={{
+                  duration: 0.45,
+                  delay: i * 0.04,
+                  ease: "easeOut",
+                }}
                 className="group flex flex-col rounded-3xl border border-astrology-gold/18 bg-gradient-to-b from-[#1d1440] to-[#160e33] p-6 transition-colors hover:border-astrology-gold/40"
               >
                 <div className="flex items-start justify-between gap-4">
@@ -607,26 +631,106 @@ export default function Gemstore() {
                   {gem.blurb}
                 </p>
 
-                <div className="mt-5 flex items-center justify-between gap-3 border-t border-astrology-gold/12 pt-4">
-                  <div>
-                    <p className="text-[11px] tracking-[0.2em] text-astrology-gold uppercase">
-                      Coming soon
-                    </p>
-                    <p className="mt-1 text-[11px] text-astrology-cream/40">
-                      Set in {gem.metal.toLowerCase()}
-                    </p>
+                <div className="mt-5 border-t border-astrology-gold/12 pt-4">
+                  <div className="flex items-end justify-between gap-3">
+                    <div>
+                      <p className="text-[11px] tracking-[0.2em] text-astrology-cream/45 uppercase">
+                        Price
+                      </p>
+                      <p className="mt-0.5 font-serif text-2xl leading-none text-astrology-gold">
+                        {inr(gem.price)}
+                      </p>
+                    </div>
+                    <Button
+                      variant="outline"
+                      onClick={() => setOpenGem(gem)}
+                      className="cursor-pointer rounded-full border-astrology-gold/35 bg-transparent text-xs text-astrology-gold hover:bg-astrology-gold/10 hover:text-astrology-gold"
+                    >
+                      View stone
+                    </Button>
                   </div>
-                  <Button
-                    variant="outline"
-                    onClick={() => setOpenGem(gem)}
-                    className="cursor-pointer rounded-full border-astrology-gold/35 bg-transparent text-xs text-astrology-gold hover:bg-astrology-gold/10 hover:text-astrology-gold"
-                  >
-                    View stone
-                  </Button>
+                  <p className="mt-3 text-[11px] text-astrology-cream/40">
+                    Set in {gem.metal.toLowerCase()} · lab certificate included
+                  </p>
                 </div>
               </motion.article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ————— Substitute stones ————— */}
+      <section
+        id="substitutes"
+        className="relative scroll-mt-20 border-t border-astrology-gold/10 bg-[#150d2e]/60 py-16 sm:py-20"
+      >
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <motion.div {...fadeUp} className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-[0.3em] text-astrology-gold/80 uppercase">
+              Substitute stones
+            </p>
+            <h2 className="mt-3 font-serif text-3xl text-astrology-cream sm:text-4xl">
+              The same graha, a gentler price
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-astrology-cream/60">
+              Where a navaratna is out of reach, a substitute does the same work
+              for its planet. Sutapa ji recommends one from your chart — never
+              from this list alone.
+            </p>
+          </motion.div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SUBSTITUTES.map((stone, i) => (
+              <motion.div
+                key={stone.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{
+                  duration: 0.4,
+                  delay: (i % 3) * 0.05,
+                  ease: "easeOut",
+                }}
+                className="flex items-center gap-4 rounded-2xl border border-astrology-gold/18 bg-gradient-to-b from-[#1d1440] to-[#160e33] p-4"
+              >
+                <span
+                  aria-hidden
+                  className="size-10 shrink-0 rounded-full border border-white/20 shadow-[inset_0_-4px_8px_rgba(0,0,0,0.45)]"
+                  style={{
+                    background: `radial-gradient(circle at 34% 28%, ${stone.colors[0]}, ${stone.colors[1]})`,
+                  }}
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-serif text-lg text-astrology-cream">
+                    {stone.name}
+                  </p>
+                  <p className="text-[11px] tracking-[0.14em] text-astrology-cream/45 uppercase">
+                    {stone.planetSymbol} {stone.planet} · Substitute
+                  </p>
+                </div>
+                <div className="shrink-0 text-right">
+                  <p className="font-serif text-lg text-astrology-gold">
+                    {stone.price}
+                  </p>
+                  <a
+                    href={buildWhatsAppLink(
+                      `Namaste Sutapa ji, I would like to ask about the ${stone.name} (${stone.planet}) substitute stone — ${stone.price}. My birth details are: date ___, time ___, place ___.`,
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] text-astrology-cream/50 underline decoration-astrology-gold/30 underline-offset-4 hover:text-astrology-gold"
+                  >
+                    Enquire
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <p className="mt-6 text-xs leading-relaxed text-astrology-cream/40">
+            Prices in Indian rupees, per stone. Setting, energising and insured
+            delivery are quoted with the stone.
+          </p>
         </div>
       </section>
 
@@ -701,7 +805,10 @@ export default function Gemstore() {
       <SiteFooter />
 
       {/* ————— Stone detail ————— */}
-      <Dialog open={openGem !== null} onOpenChange={(o) => !o && setOpenGem(null)}>
+      <Dialog
+        open={openGem !== null}
+        onOpenChange={(o) => !o && setOpenGem(null)}
+      >
         <DialogContent className="max-h-[88vh] overflow-y-auto rounded-3xl border-astrology-gold/25 bg-[#160e33] text-astrology-cream sm:max-w-lg">
           {openGem && (
             <>
@@ -769,10 +876,10 @@ export default function Gemstore() {
               <DialogFooter className="mt-6 flex-col gap-3 sm:flex-col">
                 <div className="flex w-full items-center justify-between border-t border-astrology-gold/15 pt-4">
                   <span className="text-[11px] tracking-[0.2em] text-astrology-cream/50 uppercase">
-                    Collection
+                    Price
                   </span>
-                  <span className="rounded-full border border-astrology-gold/35 bg-astrology-gold/10 px-3 py-1 text-[11px] tracking-[0.16em] text-astrology-gold uppercase">
-                    Coming soon
+                  <span className="font-serif text-2xl text-astrology-gold">
+                    {inr(openGem.price)}
                   </span>
                 </div>
                 <Button
@@ -788,9 +895,9 @@ export default function Gemstore() {
                   </a>
                 </Button>
                 <p className="text-center text-[11px] leading-relaxed text-astrology-cream/40">
-                  The gemstore opens shortly. Send your birth details and Sutapa
-                  ji will tell you whether this stone — or a substitute — is
-                  right for your chart.
+                  Send your birth details and Sutapa ji will confirm the stone —
+                  or tell you whether a substitute will do the same work —
+                  before anything is set.
                 </p>
               </DialogFooter>
             </>

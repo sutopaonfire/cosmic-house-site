@@ -19,7 +19,12 @@ import { Button } from "@/components/ui/button";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import Panchang from "@/components/Panchang";
 import Reviews from "@/components/Reviews";
-import { ASTROLOGER, HERO_PORTRAIT_SOURCES, ZODIAC_SIGNS, buildWhatsAppLink } from "@/lib/site";
+import {
+  ASTROLOGER,
+  HERO_PORTRAIT_SOURCES,
+  ZODIAC_SIGNS,
+  buildWhatsAppLink,
+} from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /** Latin zodiac sign for a given month/day — used to highlight the visitor's sign. */
@@ -53,7 +58,10 @@ const fadeUp = {
 
 function Stars({ className }: { className?: string }) {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
       {Array.from({ length: 40 }).map((_, i) => {
         const seed = (i * 9301 + 49297) % 233280;
         const rnd = seed / 233280;
@@ -97,12 +105,16 @@ function DailyReadings() {
   const visitorSign = signForDate(today.getMonth() + 1, today.getDate());
 
   const bySign = useMemo(() => {
-    const map = new Map<string, { date: string; horoscope: string; updatedAt: number }>();
+    const map = new Map<
+      string,
+      { date: string; horoscope: string; updatedAt: number }
+    >();
     for (const r of readings ?? []) map.set(r.sign, r);
     return map;
   }, [readings]);
 
-  const readingDate = bySign.get("aries")?.date ?? today.toISOString().slice(0, 10);
+  const readingDate =
+    bySign.get("aries")?.date ?? today.toISOString().slice(0, 10);
   const dateLabel = new Date(readingDate + "T00:00:00").toLocaleDateString(
     "en-IN",
     { weekday: "long", day: "numeric", month: "long", year: "numeric" },
@@ -175,7 +187,8 @@ function DailyReadings() {
                   </h3>
                   {activeSign?.name === visitorSign && (
                     <p className="mt-1 flex items-center gap-1.5 text-xs text-astrology-gold/80">
-                      <Sparkles className="size-3" /> This is your sun sign today
+                      <Sparkles className="size-3" /> This is your sun sign
+                      today
                     </p>
                   )}
                 </div>
@@ -310,7 +323,10 @@ export default function Landing() {
             transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
             className="relative mx-auto hidden w-full max-w-sm lg:block"
           >
-            <div className="planetary-halo absolute -inset-8 rounded-full" aria-hidden />
+            <div
+              className="planetary-halo absolute -inset-8 rounded-full"
+              aria-hidden
+            />
             {/* zodiac wheel */}
             <div className="zodiac-wheel relative aspect-square">
               <div className="absolute inset-[18%] rounded-full border border-astrology-gold/25" />
@@ -325,7 +341,11 @@ export default function Landing() {
                     key={sign.name}
                     title={sign.name}
                     className="absolute text-xl text-astrology-gold/70 transition-transform duration-500 hover:scale-125 hover:text-astrology-gold"
-                    style={{ left: `${x}%`, top: `${y}%`, transform: "translate(-50%, -50%)" }}
+                    style={{
+                      left: `${x}%`,
+                      top: `${y}%`,
+                      transform: "translate(-50%, -50%)",
+                    }}
                   >
                     {sign.symbol}
                   </span>
@@ -352,7 +372,6 @@ export default function Landing() {
             </div>
           </motion.div>
         </div>
-
       </section>
 
       {/* ————— Panchang almanac ————— */}
@@ -366,18 +385,22 @@ export default function Landing() {
               The astrologer
             </p>
             <h2 className="mt-3 max-w-2xl font-serif text-3xl text-astrology-cream sm:text-4xl">
-              A chart does not decide your life. It tells you where the door
-              is, and when it opens.
+              A chart does not decide your life. It tells you where the door is,
+              and when it opens.
             </h2>
           </motion.div>
 
           <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:gap-16">
-            <motion.div {...fadeUp} className="space-y-5 text-base leading-relaxed text-astrology-cream/75">
+            <motion.div
+              {...fadeUp}
+              className="space-y-5 text-base leading-relaxed text-astrology-cream/75"
+            >
               <p>
-                I began studying Jyotish at nineteen, under my grandfather, who
-                kept a hand-written panjika for every family in our lane. Twenty
-                years later I still read charts the way he did — slowly, and out
-                loud with the person sitting in front of me.
+                I learnt Jyotish at home, under my father, who has practised
+                astrology for over forty-five years and still works every chart
+                by hand before it reaches me. I hold a bachelor&apos;s degree
+                and a Ph.D. in Vedic Astrology, and I read the way he taught me
+                — slowly, and out loud with the person sitting in front of me.
               </p>
               <p>
                 Most people come to me at a turning point: a marriage being
@@ -430,7 +453,7 @@ export default function Landing() {
                       Cosmic House · Kolkata
                     </p>
                     <p className="mt-1 text-sm text-astrology-cream/60">
-                      Parampara-trained · Parashari &amp; KP
+                      Ph.D. in Vedic Astrology · Parashari &amp; KP
                     </p>
                   </div>
                 </div>

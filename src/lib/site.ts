@@ -1,3 +1,5 @@
+import reviewsSnapshot from "./google-reviews.json";
+
 export const WHATSAPP_NUMBER = "919123707579";
 export const WHATSAPP_DISPLAY = "+91 91237 07579";
 
@@ -7,11 +9,18 @@ export const ASTROLOGER = {
   place: "Cosmic House",
   languages: ["Bengali", "Hindi", "English"],
   credentials: [
-    "Jyotish Visharad, parampara training",
+    "Ph.D. in Vedic Astrology",
+    "Bachelor's degree in Vedic Astrology",
     "Parashari and Krishnamurti paddhati",
-    "Kundli matching and muhurta",
-    "Vastu and gemstone guidance",
+    "Kundli matching, muhurta and gemstone guidance",
   ],
+};
+
+/** How a written report reaches the client — each option is its own enquiry. */
+export type DeliveryOption = {
+  id: string;
+  label: string;
+  note?: string;
 };
 
 export type Service = {
@@ -22,6 +31,8 @@ export type Service = {
   blurb: string;
   includes: string[];
   popular?: boolean;
+  /** Shown as clickable delivery choices on the card (WhatsApp enquiry each). */
+  deliveryOptions?: DeliveryOption[];
 };
 
 export const SERVICES: Service[] = [
@@ -104,6 +115,27 @@ export const SERVICES: Service[] = [
       "Written summary in your language",
     ],
   },
+  {
+    id: "complete-report",
+    name: "Complete Vedic Astrology Report",
+    price: "On request",
+    duration: "Written report",
+    blurb:
+      "A complete written Vedic astrology report prepared from your birth chart — lagna, all nine grahas, the dasha timeline and the remedies that genuinely apply. Delivered as a PDF, or as a printed hard copy by courier.",
+    includes: [
+      "Full kundli with planetary positions",
+      "Dasha timeline and favourable windows",
+      "Remedies, gemstones and practical guidance",
+    ],
+    deliveryOptions: [
+      { id: "pdf", label: "PDF version" },
+      {
+        id: "hard-copy",
+        label: "Hard Copy",
+        note: "+ delivery charges applicable*",
+      },
+    ],
+  },
 ];
 
 export const ZODIAC_SIGNS = [
@@ -133,8 +165,7 @@ export function buildWhatsAppLink(message: string): string {
  * —————————————————————————————————————————————— */
 
 /** Link that opens the Google review composer for Cosmic House. */
-export const GOOGLE_REVIEW_URL =
-  "https://g.page/r/CYmpsxw5cMGHEBM/review";
+export const GOOGLE_REVIEW_URL = "https://g.page/r/CYmpsxw5cMGHEBM/review";
 
 /** The pinned Google Maps location of the chamber (shared pin). */
 export const GOOGLE_MAPS_URL =
@@ -175,6 +206,16 @@ export type GoogleReview = {
   at?: number; // publish time, epoch ms
 };
 
+type ReviewsSnapshot = {
+  syncedAt?: string;
+  rating?: number;
+  reviewCount?: number;
+  reviews?: GoogleReview[];
+};
+
+/** Written by `npm run reviews` — the newest reviews from the Google listing. */
+const snapshot = reviewsSnapshot as ReviewsSnapshot;
+
 export const BUSINESS = {
   listingName: "Cosmic House - Astrologer Sutapa Das (Jyotish Kanya)",
   addressLine1: "4/57, Gandhi Colony",
@@ -183,9 +224,12 @@ export const BUSINESS = {
     "4/57, Gandhi Colony, Netaji Nagar, Kolkata, West Bengal 700092, India",
   plusCode: "F9J4+CC Kolkata, West Bengal",
   phone: WHATSAPP_DISPLAY,
-  rating: 5,
-  reviewCount: 18,
+  rating: snapshot.rating ?? 5,
+  reviewCount: snapshot.reviewCount ?? 18,
 };
+
+/** When the saved review snapshot was last refreshed from Google. */
+export const REVIEWS_SYNCED_AT = snapshot.syncedAt;
 
 /**
  * Consultation timings exactly as they appear on the Google listing:
@@ -207,35 +251,37 @@ export const CONSULT_HOURS = {
  * time as the hours above. They are replaced by the live sync as soon as
  * GOOGLE_PLACES_API_KEY is configured (see src/convex/googleReviews.ts).
  */
-export const SEED_REVIEWS: GoogleReview[] = [
-  {
-    author: "Isha Nath",
-    rating: 5,
-    at: 1783080607062,
-    text: "I had a wonderful time talking to her ❤️ and she elaborated everything accordingly ..",
-  },
-  {
-    author: "Ayush Biswas",
-    rating: 5,
-    at: 1773752692228,
-    text: "I'm thankful to Swarnali Das for her insightful astrological guidance. Her accurate analysis and professional approach truly helped me gain clarity. Highly recommended for anyone seeking genuine advice.",
-  },
-  {
-    author: "Bishal Roy",
-    rating: 5,
-    at: 1773122002918,
-    text: "Thank you so much for the guidance, it helped me a lot in my career as well as relation. Would definetly be your persistent client and friend. ❤️",
-  },
-  {
-    author: "Taniya jebisow",
-    rating: 5,
-    at: 1773115903459,
-    text: "Just wanted to take a moment and say how absolutely correct you are with all your readings. Everything you have told me about all the things in my life has been nothing but true to it's fullest. Thanks a ton — really accurate with whatever you say.",
-  },
-  {
-    author: "Rajdeep Das",
-    rating: 5,
-    at: 1773113063399,
-    text: "I had a very good experience at Cosmic House with Astrologer Sutapa Das. She listened carefully to my problems and gave practical guidance. Her predictions were clear and helpful. Highly recommended for anyone seeking genuine astrological consultation.",
-  },
-];
+export const SEED_REVIEWS: GoogleReview[] = snapshot.reviews?.length
+  ? snapshot.reviews
+  : [
+      {
+        author: "Isha Nath",
+        rating: 5,
+        at: 1783080607062,
+        text: "I had a wonderful time talking to her ❤️ and she elaborated everything accordingly ..",
+      },
+      {
+        author: "Ayush Biswas",
+        rating: 5,
+        at: 1773752692228,
+        text: "I'm thankful to Swarnali Das for her insightful astrological guidance. Her accurate analysis and professional approach truly helped me gain clarity. Highly recommended for anyone seeking genuine advice.",
+      },
+      {
+        author: "Bishal Roy",
+        rating: 5,
+        at: 1773122002918,
+        text: "Thank you so much for the guidance, it helped me a lot in my career as well as relation. Would definetly be your persistent client and friend. ❤️",
+      },
+      {
+        author: "Taniya jebisow",
+        rating: 5,
+        at: 1773115903459,
+        text: "Just wanted to take a moment and say how absolutely correct you are with all your readings. Everything you have told me about all the things in my life has been nothing but true to it's fullest. Thanks a ton — really accurate with whatever you say.",
+      },
+      {
+        author: "Rajdeep Das",
+        rating: 5,
+        at: 1773113063399,
+        text: "I had a very good experience at Cosmic House with Astrologer Sutapa Das. She listened carefully to my problems and gave practical guidance. Her predictions were clear and helpful. Highly recommended for anyone seeking genuine astrological consultation.",
+      },
+    ];

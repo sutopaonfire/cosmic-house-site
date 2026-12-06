@@ -26,8 +26,16 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-astrology-gold/15 bg-astrology-night/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link to="/" className="group flex items-center gap-3">
-          <span className="flex size-10 items-center justify-center rounded-full border border-astrology-gold/40 bg-astrology-gold/10 text-xl text-astrology-gold transition-transform duration-500 group-hover:rotate-180">
-            ॐ
+          <span className="om-glow relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-astrology-gold/50 bg-astrology-gold/10 transition-transform duration-500 group-hover:rotate-180">
+            <img
+              src="/logo.png"
+              alt="Cosmic House"
+              className="size-full object-cover"
+            />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-astrology-gold/40"
+            />
           </span>
           <span className="leading-tight">
             <span className="block font-serif text-base text-astrology-cream">
@@ -106,10 +114,12 @@ export function SiteFooter() {
     <footer className="border-t border-astrology-gold/15 bg-[#120b26]">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-serif text-lg text-astrology-cream">Cosmic House</p>
+          <p className="font-serif text-lg text-astrology-cream">
+            Cosmic House
+          </p>
           <p className="mt-2 text-sm leading-relaxed text-astrology-cream/60">
-            Vedic astrology readings by {ASTROLOGER.name} ({ASTROLOGER.title})
-            — for marriage, career, business and the questions you have carried
+            Vedic astrology readings by {ASTROLOGER.name} ({ASTROLOGER.title}) —
+            for marriage, career, business and the questions you have carried
             for years.
           </p>
           <p className="mt-3 text-xs text-astrology-cream/40">

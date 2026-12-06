@@ -1,10 +1,9 @@
 /**
- * The Cosmic House gemstore — the nine planetary stones (navaratna).
+ * The Cosmic House gemstore — the nine planetary stones (navaratna) and the
+ * substitute stones that do the same work for less.
  *
  * Every stone here is chosen the way Sutapa ji recommends one: by the graha
  * that needs strengthening in the birth chart, not by what looks pretty.
- * The collection is still being finalised, so the page shows the nine stones
- * and what each one serves — no prices, nothing for sale yet.
  */
 
 export type Gem = {
@@ -17,6 +16,8 @@ export type Gem = {
   colors: [string, string, string];
   /** The cut the stone is drawn in. */
   cut: "round" | "oval" | "cushion" | "step" | "cabochon";
+  /** Price in Indian rupees, for the stone alone. */
+  price: number;
   carat: string;
   metal: string;
   finger: string;
@@ -27,6 +28,11 @@ export type Gem = {
   note?: string;
 };
 
+const INR = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+
+/** Rupees formatted the Indian way: ₹10,000. */
+export const inr = (rupees: number) => `₹${INR.format(rupees)}`;
+
 export const GEMS: Gem[] = [
   {
     id: "ruby",
@@ -36,6 +42,7 @@ export const GEMS: Gem[] = [
     planetSymbol: "☉",
     colors: ["#ff8a9c", "#d81b3c", "#6d0518"],
     cut: "round",
+    price: 10000,
     carat: "3.5 ct and above",
     metal: "Gold",
     finger: "Ring finger",
@@ -57,6 +64,7 @@ export const GEMS: Gem[] = [
     planetSymbol: "☾",
     colors: ["#ffffff", "#e8e4f4", "#b3aecb"],
     cut: "cabochon",
+    price: 3500,
     carat: "5 ct and above",
     metal: "Silver",
     finger: "Little finger",
@@ -78,6 +86,7 @@ export const GEMS: Gem[] = [
     planetSymbol: "♂",
     colors: ["#ffb59b", "#ff5b45", "#8d1207"],
     cut: "cabochon",
+    price: 5000,
     carat: "5 ct and above",
     metal: "Gold or copper",
     finger: "Ring finger",
@@ -100,6 +109,7 @@ export const GEMS: Gem[] = [
     planetSymbol: "☿",
     colors: ["#a8f0c6", "#1fa971", "#04502f"],
     cut: "step",
+    price: 11000,
     carat: "3 ct and above",
     metal: "Gold",
     finger: "Little finger",
@@ -121,6 +131,7 @@ export const GEMS: Gem[] = [
     planetSymbol: "♃",
     colors: ["#fff3b0", "#f2c531", "#8a6704"],
     cut: "cushion",
+    price: 12000,
     carat: "4 ct and above",
     metal: "Gold",
     finger: "Index finger",
@@ -135,26 +146,27 @@ export const GEMS: Gem[] = [
     ],
   },
   {
-    id: "white-sapphire",
-    name: "White Sapphire",
-    sanskrit: "Safed Pukhraj",
+    id: "diamond",
+    name: "Diamond",
+    sanskrit: "Heera",
     planet: "Venus",
     planetSymbol: "♀",
-    colors: ["#ffffff", "#eef1ff", "#b9bfd6"],
+    colors: ["#ffffff", "#eef4ff", "#b9c8dc"],
     cut: "round",
-    carat: "3 ct and above",
-    metal: "Silver or platinum",
+    price: 46000,
+    carat: "1 ct and above",
+    metal: "Platinum or white gold",
     finger: "Middle finger",
     day: "Friday morning",
     mantra: "Om Shukraya Namaha",
     blurb:
-      "The traditional stand-in for diamond — all of Venus's comfort, charm and affection in the home, without a diamond's rarity.",
+      "Venus in its purest form — love, comfort, harmony in the home and the ease of being admired. The most expensive of the nine, and the one most often exchanged for a substitute.",
     wearFor: [
       "Marriage and partnership harmony",
       "Creative work, design, music and beauty trades",
       "A home that feels unsettled",
     ],
-    note: "Offered as the classical substitute for diamond (Heera).",
+    note: "Very costly. Ask about white zircon first — the classical substitute for Heera.",
   },
   {
     id: "blue-sapphire",
@@ -164,6 +176,7 @@ export const GEMS: Gem[] = [
     planetSymbol: "♄",
     colors: ["#a9c8ff", "#2b52c4", "#101a52"],
     cut: "oval",
+    price: 15000,
     carat: "3 ct and above",
     metal: "Silver or panchdhatu",
     finger: "Middle finger",
@@ -186,6 +199,7 @@ export const GEMS: Gem[] = [
     planetSymbol: "☊",
     colors: ["#ffe0ad", "#c98a1e", "#5a3200"],
     cut: "round",
+    price: 8500,
     carat: "4 ct and above",
     metal: "Silver",
     finger: "Middle finger",
@@ -207,6 +221,7 @@ export const GEMS: Gem[] = [
     planetSymbol: "☋",
     colors: ["#e7f0d9", "#93a878", "#333f24"],
     cut: "cabochon",
+    price: 7500,
     carat: "4 ct and above",
     metal: "Silver",
     finger: "Middle finger",
@@ -219,6 +234,96 @@ export const GEMS: Gem[] = [
       "Repeating patterns that will not break",
       "Sudden loss of interest in old work",
     ],
+  },
+];
+
+export type Substitute = {
+  id: string;
+  /** The substitute stone, or the pair of stones that serve the same graha. */
+  name: string;
+  planet: string;
+  planetSymbol: string;
+  /** Already formatted — one graha has two grades at two prices. */
+  price: string;
+  colors: [string, string];
+};
+
+/**
+ * The classical upratna substitutes for the nine, at Cosmic House prices.
+ * A substitute is never sold on its own — the chart decides which one.
+ */
+export const SUBSTITUTES: Substitute[] = [
+  {
+    id: "red-garnet",
+    name: "Red Garnet",
+    planet: "Sun",
+    planetSymbol: "☉",
+    price: "₹2,500",
+    colors: ["#f0645a", "#6d0f12"],
+  },
+  {
+    id: "moonstone-opal",
+    name: "Moonstone / Opal",
+    planet: "Moon",
+    planetSymbol: "☾",
+    price: "₹2,200 / ₹11,000",
+    colors: ["#eef0ff", "#a9b4cf"],
+  },
+  {
+    id: "red-carnelian",
+    name: "Red Carnelian",
+    planet: "Mars",
+    planetSymbol: "♂",
+    price: "₹1,400",
+    colors: ["#ff9a63", "#8c2a07"],
+  },
+  {
+    id: "yellow-topaz-citrine",
+    name: "Yellow Topaz / Citrine",
+    planet: "Jupiter",
+    planetSymbol: "♃",
+    price: "₹2,000",
+    colors: ["#ffe58a", "#a9760a"],
+  },
+  {
+    id: "amethyst-iolite",
+    name: "Amethyst / Iolite",
+    planet: "Saturn",
+    planetSymbol: "♄",
+    price: "₹2,800",
+    colors: ["#b79bff", "#3f2a86"],
+  },
+  {
+    id: "peridot",
+    name: "Peridot",
+    planet: "Mercury",
+    planetSymbol: "☿",
+    price: "₹3,500",
+    colors: ["#c6f08a", "#4d7a12"],
+  },
+  {
+    id: "tigers-eye",
+    name: "Tiger's Eye",
+    planet: "Ketu",
+    planetSymbol: "☋",
+    price: "₹1,500",
+    colors: ["#e8b46a", "#5a3208"],
+  },
+  {
+    id: "white-zircon",
+    name: "White Zircon",
+    planet: "Venus",
+    planetSymbol: "♀",
+    price: "₹3,500",
+    colors: ["#ffffff", "#b9c6d6"],
+  },
+  {
+    id: "orange-zircon",
+    name: "Orange Zircon / Spessartite",
+    planet: "Rahu",
+    planetSymbol: "☊",
+    price: "₹3,000",
+    colors: ["#ffc98a", "#8a4300"],
   },
 ];
 

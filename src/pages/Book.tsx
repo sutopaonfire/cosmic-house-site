@@ -29,7 +29,16 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
-import { SERVICES, CONSULT_HOURS, GOOGLE_DIRECTIONS_URL, GOOGLE_REVIEW_URL, WHATSAPP_DISPLAY, buildWhatsAppLink } from "@/lib/site";
+import {
+  SERVICES,
+  CONSULT_HOURS,
+  GOOGLE_DIRECTIONS_URL,
+  GOOGLE_REVIEW_URL,
+  WHATSAPP_DISPLAY,
+  buildWhatsAppLink,
+  type DeliveryOption,
+  type Service,
+} from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const PROCESS_STEPS = [
@@ -111,6 +120,18 @@ function buildWhatsAppSummary(form: FormState): string {
   ]
     .filter((line) => line !== null)
     .join("\n");
+}
+
+/** WhatsApp enquiry for a report delivery choice (PDF or hard copy). */
+function reportEnquiry(service: Service, option: DeliveryOption): string {
+  const delivery = option.note
+    ? `${option.label} (delivery charges applicable)`
+    : option.label;
+  return [
+    `Namaste Sutapa ji, I would like the ${service.name} — ${delivery}.`,
+    `My birth details are: date ___, time ___, place ___.`,
+    `Please let me know the fee and how to proceed.`,
+  ].join(" ");
 }
 
 export default function Book() {
@@ -223,10 +244,17 @@ export default function Book() {
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((service, i) => (
-              <motion.button
+              <motion.div
                 key={service.id}
-                type="button"
+                role="button"
+                tabIndex={0}
                 onClick={() => set("service")(service.id)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    set("service")(service.id);
+                  }
+                }}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -256,10 +284,16 @@ export default function Book() {
                     <Clock className="size-3 text-astrology-gold/70" />
                     {service.duration}
                   </span>
-                  <span className="flex items-center gap-0.5 font-medium text-astrology-gold">
-                    <IndianRupee className="size-3" />
-                    {service.price.replace("₹", "")}
-                  </span>
+                  {service.price.startsWith("₹") ? (
+                    <span className="flex items-center gap-0.5 font-medium text-astrology-gold">
+                      <IndianRupee className="size-3" />
+                      {service.price.replace("₹", "")}
+                    </span>
+                  ) : (
+                    <span className="font-medium text-astrology-gold">
+                      {service.price}
+                    </span>
+                  )}
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-astrology-cream/70">
                   {service.blurb}
@@ -275,7 +309,42 @@ export default function Book() {
                     </li>
                   ))}
                 </ul>
-              </motion.button>
+
+                {service.deliveryOptions && (
+                  <div className="mt-4 border-t border-astrology-gold/10 pt-3">
+                    <p className="text-[10px] font-semibold tracking-[0.18em] text-astrology-gold/70 uppercase">
+                      Choose delivery
+                    </p>
+                    <div className="mt-2 flex flex-col gap-2">
+                      {service.deliveryOptions.map((option) => (
+                        <a
+                          key={option.id}
+                          href={buildWhatsAppLink(
+                            reportEnquiry(service, option),
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            set("service")(service.id);
+                          }}
+                          className="flex items-center justify-between gap-2 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 px-3.5 py-2 text-xs text-[#8ef0b4] transition-colors hover:bg-[#25D366]/20"
+                        >
+                          <span>
+                            {option.label}
+                            {option.note && (
+                              <span className="ml-1 text-[10px] text-[#8ef0b4]/70">
+                                {option.note}
+                              </span>
+                            )}
+                          </span>
+                          <MessageCircle className="size-3.5 shrink-0" />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </motion.div>
             ))}
           </div>
         </div>
@@ -343,7 +412,10 @@ export default function Book() {
 
                 <div className="mt-6 grid gap-5 sm:grid-cols-2">
                   <div className="grid gap-2">
-                    <Label htmlFor="bk-name" className="text-astrology-cream/80">
+                    <Label
+                      htmlFor="bk-name"
+                      className="text-astrology-cream/80"
+                    >
                       Full name <span className="text-astrology-gold">*</span>
                     </Label>
                     <Input
@@ -357,7 +429,10 @@ export default function Book() {
                   </div>
 
                   <div className="grid gap-2">
-                    <Label htmlFor="bk-phone" className="text-astrology-cream/80">
+                    <Label
+                      htmlFor="bk-phone"
+                      className="text-astrology-cream/80"
+                    >
                       Phone / WhatsApp{" "}
                       <span className="text-astrology-gold">*</span>
                     </Label>
@@ -374,7 +449,8 @@ export default function Book() {
 
                   <div className="grid gap-2">
                     <Label htmlFor="bk-dob" className="text-astrology-cream/80">
-                      Date of birth <span className="text-astrology-gold">*</span>
+                      Date of birth{" "}
+                      <span className="text-astrology-gold">*</span>
                     </Label>
                     <Input
                       id="bk-dob"
@@ -388,7 +464,8 @@ export default function Book() {
 
                   <div className="grid gap-2">
                     <Label htmlFor="bk-tob" className="text-astrology-cream/80">
-                      Time of birth <span className="text-astrology-gold">*</span>
+                      Time of birth{" "}
+                      <span className="text-astrology-gold">*</span>
                     </Label>
                     <Input
                       id="bk-tob"
@@ -401,7 +478,10 @@ export default function Book() {
                   </div>
 
                   <div className="grid gap-2 sm:col-span-2">
-                    <Label htmlFor="bk-place" className="text-astrology-cream/80">
+                    <Label
+                      htmlFor="bk-place"
+                      className="text-astrology-cream/80"
+                    >
                       Place of birth{" "}
                       <span className="text-astrology-gold">*</span>
                     </Label>
@@ -451,9 +531,14 @@ export default function Book() {
                   </div>
 
                   <div className="grid gap-2 sm:col-span-2">
-                    <Label htmlFor="bk-notes" className="text-astrology-cream/80">
+                    <Label
+                      htmlFor="bk-notes"
+                      className="text-astrology-cream/80"
+                    >
                       What is on your mind?{" "}
-                      <span className="text-astrology-cream/40">(optional)</span>
+                      <span className="text-astrology-cream/40">
+                        (optional)
+                      </span>
                     </Label>
                     <Textarea
                       id="bk-notes"
@@ -601,9 +686,9 @@ export default function Book() {
             <div className="flex items-center gap-3 rounded-3xl border border-astrology-gold/15 bg-gradient-to-br from-[#1d1440] to-[#160e33] p-6">
               <Sparkles className="size-5 shrink-0 text-astrology-gold" />
               <p className="text-xs leading-relaxed text-astrology-cream/65">
-                Not sure which reading suits you? Send your question on
-                WhatsApp — Sutapa ji will suggest the right sitting, even if it
-                is the shorter one.
+                Not sure which reading suits you? Send your question on WhatsApp
+                — Sutapa ji will suggest the right sitting, even if it is the
+                shorter one.
               </p>
             </div>
           </motion.div>

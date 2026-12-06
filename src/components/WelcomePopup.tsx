@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, MoonStar } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -49,7 +50,14 @@ function ConstellationLines() {
       ].map(([x, y], i) => (
         <g key={i}>
           <circle cx={x} cy={y} r="2.5" fill="currentColor" />
-          <circle cx={x} cy={y} r="5.5" stroke="currentColor" strokeWidth="0.6" opacity="0.5" />
+          <circle
+            cx={x}
+            cy={y}
+            r="5.5"
+            stroke="currentColor"
+            strokeWidth="0.6"
+            opacity="0.5"
+          />
         </g>
       ))}
     </svg>
@@ -59,16 +67,28 @@ function ConstellationLines() {
 export function WelcomePopup() {
   const [open, setOpen] = useState(false);
   const [blessing, setBlessing] = useState(BLESSINGS[0]);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // The welcome greets visitors on the home page only, so the page they see
+  // once the blessing is received is always Home.
+  const onHome = location.pathname === "/";
 
   useEffect(() => {
+    if (!onHome) return;
     const timer = window.setTimeout(() => {
       setBlessing(pickDailyBlessing());
       setOpen(true);
     }, 1200);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [onHome]);
 
-  const close = () => setOpen(false);
+  const close = () => {
+    setOpen(false);
+    if (location.pathname !== "/") navigate("/");
+  };
+
+  if (!onHome) return null;
 
   return (
     <AnimatePresence>
@@ -115,7 +135,11 @@ export function WelcomePopup() {
                 <motion.span
                   className="text-3xl text-astrology-gold"
                   animate={{ rotate: [0, 12, -8, 0] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                  transition={{
+                    duration: 6,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
                 >
                   <MoonStar className="size-8" />
                 </motion.span>
