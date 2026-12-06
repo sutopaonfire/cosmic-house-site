@@ -3,7 +3,10 @@
 .env.keys
 node_modules
 dist
-src/convex/_generated
+
+# src/convex/_generated is committed on purpose: Convex's generated types are
+# required for `tsc -b` and `vite build` to pass in a fresh clone, and Convex's
+# own docs say this directory belongs in the repo.
 cosmic-house-gemstore/
 cosmic-house-gemstore.zip
 cosmic-house-site.zip

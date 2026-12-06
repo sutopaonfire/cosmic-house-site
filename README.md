@@ -15,19 +15,104 @@ This project uses the following tech stack:
 
 All relevant files live in the 'src' directory.
 
-Use bun for the package manager.
+Both `package-lock.json` and `bun.lock` are committed. The commands below use
+npm, which is what the local build was verified with; bun works too.
 
-## Setup
+## Local development
 
-This project is set up already and running on a cloud environment, as well as a convex development in the sandbox.
+Requirements: Node.js 20 or newer, and a Convex account for the backend.
+
+1. **Install dependencies**
+
+   ```bash
+   npm ci
+   ```
+
+   Use `npm ci` (not `npm install`) so you get the exact versions pinned in
+   `package-lock.json`.
+
+2. **Create your env file**
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Then fill in:
+
+   | Variable | What it is | Where it comes from |
+   | --- | --- | --- |
+   | `VITE_CONVEX_URL` | URL of the Convex deployment the client talks to | `npx convex dev` prints it; also on the Convex dashboard |
+   | `CONVEX_DEPLOYMENT` | Deployment name the Convex CLI uses (`dev:…` or `prod:…`) | Written into `.env` by `npx convex dev` |
+   | `CONVEX_SITE_URL` | Site URL used by auth locally | `http://localhost:5173` |
+   | `GOOGLE_PLACES_API_KEY` | Only for `npm run reviews` | Google Cloud → Credentials, Places API (New) enabled |
+
+   `VITE_CONVEX_URL` is inlined into the client bundle at build time, so restart
+   the dev server (or rebuild) after changing it. Anything without the `VITE_`
+   prefix stays on the server and is never shipped to the browser.
+
+   `.env` and `.env.local` are gitignored. `.env.local` is written automatically
+   by Freebuff from the project's secrets and is replaced on every run — put your
+   own values in `.env` instead, and never commit real keys.
+
+3. **Convex generated types**
+
+   `src/convex/_generated/` (api, server, dataModel) is committed, so a fresh
+   clone typechecks and builds with no extra step. It is produced by Convex's own
+   codegen, not by hand — do not edit those files.
+
+   Regenerate it whenever you add, rename or delete a file in `src/convex/`:
+
+   ```bash
+   npx convex codegen
+   ```
+
+   `npx convex codegen` needs `CONVEX_DEPLOYMENT` and a logged-in CLI. Run
+   `npx convex dev` once (it opens a browser login, writes `CONVEX_DEPLOYMENT`,
+   and regenerates the types on every change). In CI, set `CONVEX_DEPLOY_KEY`
+   instead. Without those credentials codegen fails with
+   `MissingAccessToken: An access token is required for this command`, and
+   without the generated files `tsc -b` cannot resolve `./_generated/server`.
+
+   After changing `src/convex/schema.ts`, types for the new tables come from the
+   same codegen step.
+
+4. **Run the dev server**
+
+   ```bash
+   npm run dev
+   ```
+
+   Serves http://localhost:5173. If Convex is not configured yet, public pages
+   still render but anything reading the database stays empty.
+
+5. **Type-check and build**
+
+   ```bash
+   npm run build   # tsc -b && vite build, output in dist/
+   ```
+
+   This must exit 0. `tsc -b` type-checks both the app and the Convex functions;
+   it fails with `Cannot find module './_generated/server'` if step 3 was skipped.
+
+6. **Publish**
+
+   Publishing to `www.jyotishkanya.in` happens through Freebuff Sites, not from
+   your machine. Commit and push to GitHub, then deploy from a Freebuff Cloud
+   chat for this project; the live site is that deployment, so nothing is served
+   from your computer.
 
 ## Environment Variables
 
-The project is set up with project specific CONVEX_DEPLOYMENT and VITE_CONVEX_URL environment variables on the client side.
+The Vite client reads `VITE_CONVEX_URL` (plus the optional `VITE_VLY_APP_ID` and
+`VITE_VLY_MONITORING_URL`).
 
 The convex server has a separate set of environment variables that are accessible by the convex backend.
 
 Currently, these variables include auth-specific keys: JWKS, JWT_PRIVATE_KEY, and SITE_URL.
+
+These live on the Convex deployment (dashboard → deployment → Settings →
+Environment Variables), not in this repo. Changing them needs no rebuild, but the
+client only picks up a new `VITE_CONVEX_URL` after a rebuild and redeploy.
 
 
 # Using Authentication (Important!)
