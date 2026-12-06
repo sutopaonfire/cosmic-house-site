@@ -36,8 +36,7 @@ import {
   GOOGLE_REVIEW_URL,
   WHATSAPP_DISPLAY,
   buildWhatsAppLink,
-  type DeliveryOption,
-  type Service,
+  reportEnquiry,
 } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -120,18 +119,6 @@ function buildWhatsAppSummary(form: FormState): string {
   ]
     .filter((line) => line !== null)
     .join("\n");
-}
-
-/** WhatsApp enquiry for a report delivery choice (PDF or hard copy). */
-function reportEnquiry(service: Service, option: DeliveryOption): string {
-  const delivery = option.note
-    ? `${option.label} (delivery charges applicable)`
-    : option.label;
-  return [
-    `Namaste Sutapa ji, I would like the ${service.name} — ${delivery}.`,
-    `My birth details are: date ___, time ___, place ___.`,
-    `Please let me know the fee and how to proceed.`,
-  ].join(" ");
 }
 
 export default function Book() {

@@ -139,6 +139,25 @@ export const SERVICES: Service[] = [
   },
 ];
 
+/** The one written report — also served on its own shareable page at /report. */
+export const REPORT_SERVICE =
+  SERVICES.find((s) => s.id === "complete-report") ?? SERVICES[SERVICES.length - 1];
+
+/** WhatsApp enquiry for a report delivery choice (PDF or hard copy). */
+export function reportEnquiry(
+  service: Service,
+  option: DeliveryOption,
+): string {
+  const delivery = option.note
+    ? `${option.label} (delivery charges applicable)`
+    : option.label;
+  return [
+    `Namaste Sutapa ji, I would like the ${service.name} — ${delivery}.`,
+    `My birth details are: date ___, time ___, place ___.`,
+    `Please let me know the fee and how to proceed.`,
+  ].join(" ");
+}
+
 export const ZODIAC_SIGNS = [
   { name: "Aries", symbol: "♈", dateRange: "Mar 21 – Apr 19" },
   { name: "Taurus", symbol: "♉", dateRange: "Apr 20 – May 20" },
