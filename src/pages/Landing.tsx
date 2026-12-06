@@ -397,10 +397,13 @@ export default function Landing() {
             >
               <p>
                 I learnt Jyotish at home, under my father, who has practised
-                astrology for over forty-five years and still works every chart
-                by hand before it reaches me. I hold a bachelor&apos;s degree
-                and a Ph.D. in Vedic Astrology, and I read the way he taught me
-                — slowly, and out loud with the person sitting in front of me.
+                astrology for over forty-five years. Through all my learning
+                years he worked every chart by hand before it reached me — the
+                charts and the remedies I know today come from studying them
+                beside him. I hold a bachelor&apos;s degree, a master&apos;s
+                degree and a Ph.D. in Vedic Astrology, and I read the way he
+                taught me — slowly, and out loud with the person sitting in
+                front of me.
               </p>
               <p>
                 Most people come to me at a turning point: a marriage being

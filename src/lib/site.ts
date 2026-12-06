@@ -10,6 +10,7 @@ export const ASTROLOGER = {
   languages: ["Bengali", "Hindi", "English"],
   credentials: [
     "Ph.D. in Vedic Astrology",
+    "Master's degree in Vedic Astrology",
     "Bachelor's degree in Vedic Astrology",
     "Parashari and Krishnamurti paddhati",
     "Kundli matching, muhurta and gemstone guidance",
@@ -158,6 +159,20 @@ export type ZodiacSign = (typeof ZODIAC_SIGNS)[number]["name"];
 export function buildWhatsAppLink(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
+
+/** Social profiles for Cosmic House — rendered as icon links in the footer. */
+export const SOCIALS = [
+  {
+    id: "facebook" as const,
+    label: "Facebook",
+    href: "https://www.facebook.com/share/1QP9ZVskaG/",
+  },
+  {
+    id: "instagram" as const,
+    label: "Instagram",
+    href: "https://www.instagram.com/jyotishkanya.in?knvt=MTlnc2JwN2ZkNjB1bw==",
+  },
+];
 
 /* ——————————————————————————————————————————————
  * Google Business Profile — Cosmic House

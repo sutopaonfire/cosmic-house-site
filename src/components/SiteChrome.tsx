@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router";
 import { motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Facebook, Instagram, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   ASTROLOGER,
   CONSULT_HOURS,
   GOOGLE_MAPS_URL,
   GOOGLE_REVIEW_URL,
+  SOCIALS,
   WHATSAPP_DISPLAY,
   buildWhatsAppLink,
 } from "@/lib/site";
@@ -126,6 +127,24 @@ export function SiteFooter() {
             In person, phone or video · Bengali, Hindi &amp; English ·
             Everything stays private
           </p>
+          <div className="mt-4 flex items-center gap-3">
+            {SOCIALS.map((social) => {
+              const Icon = social.id === "facebook" ? Facebook : Instagram;
+              return (
+                <a
+                  key={social.id}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Cosmic House on ${social.label}`}
+                  title={social.label}
+                  className="flex size-9 items-center justify-center rounded-full border border-astrology-gold/30 text-astrology-cream/70 transition-colors hover:border-astrology-gold/60 hover:text-astrology-gold"
+                >
+                  <Icon className="size-4" />
+                </a>
+              );
+            })}
+          </div>
         </div>
 
         <div>
