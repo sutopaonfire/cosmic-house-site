@@ -268,10 +268,50 @@ body {
   }
 }
 
+.gem-sparkle {
+  opacity: 0;
+  transform-origin: center;
+  animation: gem-sparkle 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 3px rgb(255 255 255 / 0.85));
+}
+
+@keyframes gem-sparkle {
+  0%,
+  62%,
+  100% {
+    opacity: 0;
+    transform: scale(0.25) rotate(0deg);
+  }
+  34% {
+    opacity: 1;
+    transform: scale(1) rotate(40deg);
+  }
+  48% {
+    opacity: 0.55;
+    transform: scale(0.7) rotate(70deg);
+  }
+}
+
+.gem-catseye {
+  animation: gem-catseye 6s ease-in-out infinite;
+}
+
+@keyframes gem-catseye {
+  0%,
+  100% {
+    transform: translateX(-12px);
+  }
+  50% {
+    transform: translateX(12px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .star-twinkle,
   .zodiac-wheel,
   .eq-bar,
+  .gem-sparkle,
+  .gem-catseye,
   .planet-drift-1,
   .planet-drift-2,
   .planet-drift-3,

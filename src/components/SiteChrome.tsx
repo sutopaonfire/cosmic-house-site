@@ -15,6 +15,7 @@ import {
 const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/book", label: "Book a Consultation" },
+  { to: "/gemstore", label: "Gemstore" },
 ];
 
 export function SiteHeader() {

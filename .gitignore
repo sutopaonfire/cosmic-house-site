@@ -1,4 +1,15 @@
 .env.local
+.env
+.env.keys
 node_modules
 dist
 src/convex/_generated
+cosmic-house-gemstore/
+cosmic-house-gemstore.zip
+cosmic-house-site.zip
+*.zip
+
+artifacts/
+isolate/
+logs/
+preview-*.png
