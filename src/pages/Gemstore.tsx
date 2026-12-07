@@ -441,7 +441,7 @@ export default function Gemstore() {
 
   const enquiryLink = (gem: Gem) =>
     buildWhatsAppLink(
-      `Namaste Sutapa ji, I would like to ask about the ${gem.name} (${gem.sanskrit}) from the Cosmic House gemstore — ${inr(gem.price)} for ${gem.carat}. My birth details are: date ___, time ___, place ___.`,
+      `Namaste Sutapa ji, I would like to ask about the ${gem.name} (${gem.sanskrit}) from the Cosmic House gemstore — ${inr(gem.price)}. My birth details are: date ___, time ___, place ___.`,
     );
 
   const adviceLink = buildWhatsAppLink(
@@ -624,7 +624,7 @@ export default function Gemstore() {
                   {gem.name}
                 </h3>
                 <p className="mt-0.5 text-xs tracking-[0.18em] text-astrology-cream/45 uppercase">
-                  {gem.sanskrit} · {gem.carat}
+                  {gem.sanskrit}
                 </p>
 
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-astrology-cream/65">
@@ -820,7 +820,7 @@ export default function Gemstore() {
                       {openGem.name}
                     </DialogTitle>
                     <DialogDescription className="text-xs tracking-[0.18em] text-astrology-cream/50 uppercase">
-                      {openGem.sanskrit} · {openGem.carat}
+                      {openGem.sanskrit}
                     </DialogDescription>
                   </div>
                 </div>

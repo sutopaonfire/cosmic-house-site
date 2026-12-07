@@ -18,7 +18,6 @@ export type Gem = {
   cut: "round" | "oval" | "cushion" | "step" | "cabochon";
   /** Price in Indian rupees, for the stone alone. */
   price: number;
-  carat: string;
   metal: string;
   finger: string;
   day: string;
@@ -43,7 +42,6 @@ export const GEMS: Gem[] = [
     colors: ["#ff8a9c", "#d81b3c", "#6d0518"],
     cut: "round",
     price: 10000,
-    carat: "3.5 ct and above",
     metal: "Gold",
     finger: "Ring finger",
     day: "Sunday, at sunrise",
@@ -65,7 +63,6 @@ export const GEMS: Gem[] = [
     colors: ["#ffffff", "#e8e4f4", "#b3aecb"],
     cut: "cabochon",
     price: 3500,
-    carat: "5 ct and above",
     metal: "Silver",
     finger: "Little finger",
     day: "Monday evening",
@@ -87,7 +84,6 @@ export const GEMS: Gem[] = [
     colors: ["#ffb59b", "#ff5b45", "#8d1207"],
     cut: "cabochon",
     price: 5000,
-    carat: "5 ct and above",
     metal: "Gold or copper",
     finger: "Ring finger",
     day: "Tuesday morning",
@@ -110,7 +106,6 @@ export const GEMS: Gem[] = [
     colors: ["#a8f0c6", "#1fa971", "#04502f"],
     cut: "step",
     price: 11000,
-    carat: "3 ct and above",
     metal: "Gold",
     finger: "Little finger",
     day: "Wednesday morning",
@@ -132,7 +127,6 @@ export const GEMS: Gem[] = [
     colors: ["#fff3b0", "#f2c531", "#8a6704"],
     cut: "cushion",
     price: 12000,
-    carat: "4 ct and above",
     metal: "Gold",
     finger: "Index finger",
     day: "Thursday morning",
@@ -154,7 +148,6 @@ export const GEMS: Gem[] = [
     colors: ["#ffffff", "#eef4ff", "#b9c8dc"],
     cut: "round",
     price: 46000,
-    carat: "1 ct and above",
     metal: "Platinum or white gold",
     finger: "Middle finger",
     day: "Friday morning",
@@ -177,7 +170,6 @@ export const GEMS: Gem[] = [
     colors: ["#a9c8ff", "#2b52c4", "#101a52"],
     cut: "oval",
     price: 15000,
-    carat: "3 ct and above",
     metal: "Silver or panchdhatu",
     finger: "Middle finger",
     day: "Saturday evening",
@@ -200,7 +192,6 @@ export const GEMS: Gem[] = [
     colors: ["#ffe0ad", "#c98a1e", "#5a3200"],
     cut: "round",
     price: 8500,
-    carat: "4 ct and above",
     metal: "Silver",
     finger: "Middle finger",
     day: "Saturday night",
@@ -222,7 +213,6 @@ export const GEMS: Gem[] = [
     colors: ["#e7f0d9", "#93a878", "#333f24"],
     cut: "cabochon",
     price: 7500,
-    carat: "4 ct and above",
     metal: "Silver",
     finger: "Middle finger",
     day: "Tuesday night",
