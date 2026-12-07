@@ -9,7 +9,6 @@ import {
   MessageCircle,
   Package,
   Sparkles,
-  Star,
 } from "lucide-react";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import {
@@ -69,11 +68,7 @@ export default function Report() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            <p className="inline-flex items-center gap-2 rounded-full border border-astrology-gold/30 bg-astrology-gold/10 px-4 py-1.5 text-xs text-astrology-gold">
-              <Star className="size-3.5 fill-astrology-gold" />
-              Written report · Cosmic House
-            </p>
-            <h1 className="mt-6 font-serif text-4xl leading-tight text-astrology-cream sm:text-5xl">
+            <h1 className="font-serif text-4xl leading-tight text-astrology-cream sm:text-5xl">
               The Complete
               <span className="mt-2 block text-astrology-gold italic">
                 Vedic Astrology Report
