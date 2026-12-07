@@ -49,6 +49,10 @@ const STEPS = [
 export default function Report() {
   const service = REPORT_SERVICE;
   const options = service.deliveryOptions ?? [];
+  const priced = options.filter((option) => option.price);
+  const feeLine = priced.length
+    ? priced.map((option) => `${option.label} ${option.price}`).join(" · ")
+    : service.price;
 
   return (
     <div className="min-h-screen bg-astrology-night text-astrology-cream">
@@ -88,7 +92,7 @@ export default function Report() {
                 <FileText className="size-3.5 text-astrology-gold/70" />
                 Fee:{" "}
                 <span className="font-medium text-astrology-gold">
-                  {service.price}
+                  {feeLine}
                 </span>
               </span>
               <span className="flex items-center gap-1.5">
@@ -131,15 +135,22 @@ export default function Report() {
                         )}
                       </span>
                     </span>
-                    <MessageCircle className="size-4 shrink-0 text-astrology-gold/70 transition-colors group-hover:text-astrology-gold" />
+                    <span className="flex shrink-0 items-center gap-2.5">
+                      {option.price && (
+                        <span className="text-sm font-medium text-astrology-gold">
+                          {option.price}
+                        </span>
+                      )}
+                      <MessageCircle className="size-4 shrink-0 text-astrology-gold/70 transition-colors group-hover:text-astrology-gold" />
+                    </span>
                   </a>
                 );
               })}
             </div>
             <p className="mt-4 text-[11px] leading-relaxed text-astrology-cream/45">
-              Both options open WhatsApp with your enquiry ready to send. Pay
-              nothing now — the fee and, for the hard copy, the courier charge
-              are confirmed with you first.
+              Both options open WhatsApp with your enquiry ready to send.
+              Prices are in INR. Pay nothing now — the payment is arranged on
+              WhatsApp once your birth details are confirmed.
             </p>
 
             <div className="mt-6 border-t border-astrology-gold/15 pt-5">

@@ -21,6 +21,8 @@ export const ASTROLOGER = {
 export type DeliveryOption = {
   id: string;
   label: string;
+  /** Fee for this delivery format, in rupees. */
+  price?: string;
   note?: string;
 };
 
@@ -129,10 +131,11 @@ export const SERVICES: Service[] = [
       "Remedies, gemstones and practical guidance",
     ],
     deliveryOptions: [
-      { id: "pdf", label: "PDF version" },
+      { id: "pdf", label: "PDF version", price: "₹5,000" },
       {
         id: "hard-copy",
         label: "Hard Copy",
+        price: "₹8,000",
         note: "+ delivery charges applicable*",
       },
     ],
