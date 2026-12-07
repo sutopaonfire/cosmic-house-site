@@ -84,10 +84,12 @@ export default function Report() {
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-astrology-cream/55">
-              <span className="flex items-center gap-1.5">
-                <Clock className="size-3.5 text-astrology-gold/70" />
-                {service.duration}
-              </span>
+              {service.duration && (
+                <span className="flex items-center gap-1.5">
+                  <Clock className="size-3.5 text-astrology-gold/70" />
+                  {service.duration}
+                </span>
+              )}
               <span className="flex items-center gap-1.5">
                 <FileText className="size-3.5 text-astrology-gold/70" />
                 Fee:{" "}

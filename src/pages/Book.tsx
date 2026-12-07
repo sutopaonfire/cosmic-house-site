@@ -267,10 +267,12 @@ export default function Book() {
                   )}
                 </div>
                 <p className="mt-2 flex items-center gap-3 text-xs text-astrology-cream/55">
-                  <span className="flex items-center gap-1">
-                    <Clock className="size-3 text-astrology-gold/70" />
-                    {service.duration}
-                  </span>
+                  {service.duration && (
+                    <span className="flex items-center gap-1">
+                      <Clock className="size-3 text-astrology-gold/70" />
+                      {service.duration}
+                    </span>
+                  )}
                   {service.price.startsWith("₹") ? (
                     <span className="flex items-center gap-0.5 font-medium text-astrology-gold">
                       <IndianRupee className="size-3" />
@@ -512,7 +514,8 @@ export default function Book() {
                             value={s.id}
                             className="focus:bg-astrology-gold/15 focus:text-astrology-gold"
                           >
-                            {s.name} — {s.price} · {s.duration}
+                            {s.name} — {s.price}
+                            {s.duration ? ` · ${s.duration}` : ""}
                           </SelectItem>
                         ))}
                       </SelectContent>
