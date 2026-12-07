@@ -121,7 +121,7 @@ export const SERVICES: Service[] = [
   {
     id: "complete-report",
     name: "Complete Vedic Astrology Report",
-    price: "On request",
+    price: "From ₹5,000",
     duration: "Written report",
     blurb:
       "A complete written Vedic astrology report prepared from your birth chart — lagna, all nine grahas, the dasha timeline and the remedies that genuinely apply. Delivered as a PDF, or as a printed hard copy by courier.",

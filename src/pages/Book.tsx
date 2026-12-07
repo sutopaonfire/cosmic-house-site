@@ -325,7 +325,14 @@ export default function Book() {
                               </span>
                             )}
                           </span>
-                          <MessageCircle className="size-3.5 shrink-0" />
+                          <span className="flex shrink-0 items-center gap-2">
+                            {option.price && (
+                              <span className="font-medium text-[#8ef0b4]">
+                                {option.price}
+                              </span>
+                            )}
+                            <MessageCircle className="size-3.5 shrink-0" />
+                          </span>
                         </a>
                       ))}
                     </div>
